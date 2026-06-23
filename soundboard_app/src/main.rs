@@ -79,7 +79,7 @@ impl eframe::App for MyApp {
 
         egui::CentralPanel::default().show_inside(ui, |ui| {
             show_encoders(ui, &mut encoders);
-            show_buttons(ui, 3);
+            show_buttons(ui, 3, &*self.player.lock().unwrap());
         });
 
         self.state.lock().unwrap().encoders = encoders;
@@ -100,7 +100,8 @@ fn show_encoders(ui: &mut egui::Ui, values: &mut [i32;2]) {
         });
 }
 
-fn show_buttons(ui: &mut egui::Ui, count: usize) {
+fn show_buttons(ui: &mut egui::Ui, count: usize, player: &MyPlayer) {
+    let file_names = player.files.clone();
     egui::Frame::new()
         .fill(egui::Color32::from_rgb(30, 30, 30))
         .show(ui, |ui| {
@@ -114,7 +115,10 @@ fn show_buttons(ui: &mut egui::Ui, count: usize) {
                 for i in 0..count {
                     ui.vertical(|ui| {
                         ui.set_width(gap); // jede Column gleich breit
-                        ui.label(format!("Button {}", i + 1));
+                        ui.label(format!("{}", file_names[i]));
+                        if ui.button(format!("Button {}", i + 1)).clicked() {
+                            buttoncalls((i + 1) as u8, player);
+                        }
                     });
                     ui.add_space(gap);
                 }

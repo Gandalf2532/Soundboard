@@ -4,7 +4,7 @@ use std::io::BufReader;
 
 pub struct MyPlayer {
     stream_handle: MixerDeviceSink,
-    files: Vec<String>,
+    pub files: Vec<String>,
 }
 
 impl MyPlayer {
@@ -16,6 +16,13 @@ impl MyPlayer {
 
     pub fn add_file(&mut self, path: &str) {
         self.files.push(path.to_string());
+    }
+
+    pub fn get_file(&mut self, index: usize) -> Option<&str> {
+        if index > self.files.len() {
+            return None;
+        }
+        Some(self.files[index].as_str())
     }
 
     pub fn play_sound(&self, index: usize) {
