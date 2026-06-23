@@ -106,7 +106,7 @@ fn show_buttons(ui: &mut egui::Ui, count: usize, player: &MyPlayer) {
         .fill(egui::Color32::from_rgb(30, 30, 30))
         .show(ui, |ui| {
             let total_width = ui.available_width();
-            let gap = total_width / (count * 2 + 1) as f32;
+            let gap = total_width / ((count+1) * 2 + 1) as f32;
 
             ui.spacing_mut().item_spacing.x = 0.0;
 
@@ -117,21 +117,26 @@ fn show_buttons(ui: &mut egui::Ui, count: usize, player: &MyPlayer) {
                         ui.set_width(gap); // jede Column gleich breit
                         ui.label(format!("{}", file_names[i]));
                         if ui.button(format!("Button {}", i + 1)).clicked() {
-                            buttoncalls((i + 1) as u8, player);
+                            buttoncalls((i) as u8, player);
                         }
                     });
                     ui.add_space(gap);
                 }
+                ui.vertical(|ui | {
+                    if ui.button("Stopp").clicked() {
+                        player.player.stop();
+                    }
+                })
             });
         });
 }
 
 fn buttoncalls(button: u8, player: &MyPlayer) {
     match button {
-        0 => { player.play_sound(0); },
-        1 => { player.play_sound(1); },
-        2 => { player.play_sound(2); },
-        3 => {},
+        0 => { let _ = player.play_sound(0); },
+        1 => { let _ = player.play_sound(1); },
+        2 => { let _ = player.play_sound(2); },
+        3 => { player.player.stop(); },
         _ => {},
     }
 }
